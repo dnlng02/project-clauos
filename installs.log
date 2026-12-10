@@ -2,3 +2,4 @@
 # Only newly installed packages named to spin: no dependencies, upgrades, reinstalls or direct pacman.
 # Not an install list; the setup scripts never read it.
 # Format: timestamp  host  package
+2026-12-10T20:46:59+08:00  clauos  steam

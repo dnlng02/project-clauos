@@ -39,6 +39,8 @@ Not included: git config (public repo, keep email out), gh config (all defaults,
 ## Desktop look (chosen 2026-12-10)
 Values live in `config/mango/cfg/{layout,rules}.conf` and `config/noctalia/config.toml`.
 - Tags default to a master-stack layout (master on the right) instead of scroller (predictable on one 16:9 screen); the chat tag gets an even split. Scroller-only binds do nothing there.
+- Steam has its own tag, next to chat, so it is always one key away; the Steam rule does not move games. No autostart.
+- CS2 has its own tag, with no other window settings for now.
 - Bar is solid and flat (no blur, no shadow): the dark outline around it was disliked.
 - Layout picker opens under its bar button (the plugin defaults to bottom right).
 - Wallpaper is committed (`config/noctalia/wallpaper.png`) so a fresh install gets it on both hosts without script changes; kept as PNG to avoid banding in the dark background.
