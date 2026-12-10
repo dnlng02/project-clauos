@@ -13,7 +13,7 @@ pkgs() { sed -e 's/#.*//' -e 's/[[:space:]]//g' "$1" | grep -v '^$' || true; }
 install_packages() {
     log "pacman packages"
     mapfile -t repo_pkgs < <(pkgs "$REPO/packages.txt")
-    sudo pacman -S --needed --noconfirm "${repo_pkgs[@]}"
+    sudo pacman -Syu --needed --noconfirm "${repo_pkgs[@]}"
 
     mapfile -t aur_pkgs < <(pkgs "$REPO/aur.txt")
     if ((${#aur_pkgs[@]})); then

@@ -3,7 +3,7 @@
 Run **after** the CachyOS installer (it provides base system, GPU drivers, mango, noctalia, fish).
 
 ```bash
-git clone https://github.com/<you>/<repo>.git ~/Projects/project-clauos
+git clone https://github.com/dnlng02/project-clauos.git ~/Projects/project-clauos
 cd ~/Projects/project-clauos
 ./desktop.sh   # or ./laptop.sh
 ```
@@ -11,7 +11,7 @@ cd ~/Projects/project-clauos
 Safe to re-run. Existing `~/.config/<app>` dirs are moved to `<app>.bak.<time>` before linking.
 
 ## What it does
-1. `pacman -S --needed` everything in `packages.txt`; `paru` for `aur.txt`.
+1. `pacman -Syu --needed` everything in `packages.txt`; `paru` for `aur.txt`.
 2. Symlinks each `config/<app>` dir to `~/.config/<app>`.
 3. Links `hosts/<host>/monitors.conf` into mango's config.
 4. `mise install` (global runtimes from `config/mise/config.toml`).
