@@ -12,6 +12,7 @@ desktop.sh       # sources common.sh + desktop bits
 laptop.sh        # sources common.sh + laptop bits
 pkgs-pacman.txt  # official-repo pkgs (pacman)
 pkgs-aur.txt     # AUR pkgs (paru)
+installs.log     # history written by spin; setup never reads it
 config/          # dotfiles, symlinked into ~/.config
 hosts/desktop/   # desktop-only config (mango monitors.conf)
 hosts/laptop/    # laptop-only config (placeholder)
@@ -21,6 +22,7 @@ hosts/laptop/    # laptop-only config (placeholder)
 The list lives only in `pkgs-pacman.txt` and `pkgs-aur.txt`; this section keeps the reasons.
 - paru comes from the CachyOS repo, so it's in `pkgs-pacman.txt`.
 - Not included: nodejs/npm (mise provides node 24), steam, opencode, ripgrep/fd/fzf, Claude Code CLI (claude-desktop covers it).
+- `spin` (`config/fish/functions/spin.fish`) logs to `installs.log` in the repo so the history travels with it. Public by choice. It is not an install list: promoting a package to `pkgs-*.txt` stays a manual decision.
 
 ## Dotfiles (symlinked)
 Whole dirs linked: mango, noctalia, fish, alacritty, micro, btop, gtk-3.0, qt6ct, mise. Tracked files whitelisted in `.gitignore`.

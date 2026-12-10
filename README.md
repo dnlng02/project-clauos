@@ -16,7 +16,14 @@ Safe to re-run. Existing `~/.config/<app>` dirs are moved to `<app>.bak.<time>` 
 3. Links `hosts/<host>/monitors.conf` into mango's config.
 4. `mise install` (global runtimes from `config/mise/config.toml`).
 
+## Installing more packages
+```fish
+spin <package> ...   # pacman -Syu, then logs new installs to installs.log
+```
+Commit `installs.log` yourself when you like. To make a package part of fresh installs, add it to a `pkgs-*.txt` list.
+
 ## Layout
+- `installs.log` — history written by `spin`; setup never reads it.
 - `common.sh` — shared steps. `desktop.sh` / `laptop.sh` — per-machine entry points.
 - `pkgs-pacman.txt`, `pkgs-aur.txt` — one package per line, `#` comments.
 - `config/` — dotfiles. `.gitignore` is a **whitelist**: apps write state, backups and generated files into these dirs, only listed files are tracked. New config file to track → add a `!` line.

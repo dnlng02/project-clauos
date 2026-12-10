@@ -1,0 +1,4 @@
+# Package install history, appended by config/fish/functions/spin.fish.
+# Only newly installed packages named to spin: no dependencies, upgrades, reinstalls or direct pacman.
+# Not an install list; the setup scripts never read it.
+# Format: timestamp  host  package
