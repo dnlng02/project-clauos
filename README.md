@@ -31,4 +31,5 @@ Safe to re-run. Existing `~/.config/<app>` dirs are moved to `<app>.bak.<time>` 
 - **Theme colour files are not stored.** Noctalia generates them (alacritty/btop/gtk/qt/micro/mango themes) from the theme set in `config/noctalia/config.toml`. On a brand-new machine, if apps look unthemed after first login, re-pick the theme once in noctalia settings.
 - **Not stored**: git config (public repo), secrets/SSH keys (set up by hand), `fish_variables` (all defaults), micro backups/buffers, gh config (all defaults; run `gh auth login` by hand), Telegram data (holds login session; log in by hand).
 - **`Super+X`** (cycle window width) only works in the scroller layout, which is not the default; `Super+N` switches layouts (defaults in `config/mango/cfg/layout.conf`).
+- **Wallpaper** is `config/noctalia/wallpaper.png`; to change the default, replace that file (the old one stays in git history).
 - **Laptop** profile is a placeholder: add `monitor_rule` lines to `hosts/laptop/monitors.conf` and laptop-only steps to `laptop.sh` once hardware is known.

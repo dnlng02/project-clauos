@@ -6,6 +6,7 @@
 !/config/mango/cfg/cycle-audio-output.sh
 /config/mango/cfg/monitors.conf
 !/config/noctalia/config.toml
+!/config/noctalia/wallpaper.png
 !/config/fish/config.fish
 !/config/fish/functions/*.fish
 !/config/alacritty/alacritty.toml

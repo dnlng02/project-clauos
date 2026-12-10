@@ -14,7 +14,7 @@ start = [ "launcher", "Spacer_2", "active_window" ]
 thickness = 32
 
 [wallpaper.default]
-path = "/usr/share/wallpapers/cachyos-wallpapers/cachysurf4.jpg"
+path = "~/.config/noctalia/wallpaper.png"
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]

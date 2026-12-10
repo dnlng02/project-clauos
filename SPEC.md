@@ -39,6 +39,7 @@ Values live in `config/mango/cfg/{layout,rules}.conf` and `config/noctalia/confi
 - Tags default to a master-stack layout instead of scroller (predictable on one 16:9 screen); the chat tag gets an even split. Scroller-only binds do nothing there.
 - Bar is solid and flat (no blur, no shadow): the dark outline around it was disliked.
 - Layout picker opens under its bar button (the plugin defaults to bottom right).
+- Wallpaper is committed (`config/noctalia/wallpaper.png`) so a fresh install gets it on both hosts without script changes; kept as PNG to avoid banding in the dark background.
 
 ## Hosts
 - **desktop**: NVIDIA GTX 1660 Super. Drivers from installer; only `monitors.conf`.
