@@ -18,7 +18,7 @@ install_packages() {
     mapfile -t aur_pkgs < <(pkgs "$REPO/aur.txt")
     if ((${#aur_pkgs[@]})); then
         log "AUR packages"
-        paru -S --needed --noconfirm "${aur_pkgs[@]}"
+        paru -S --needed "${aur_pkgs[@]}"
     fi
 }
 
