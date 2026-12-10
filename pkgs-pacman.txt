@@ -7,3 +7,5 @@ obsidian
 mpv
 ark
 claude-desktop
+github-cli
+telegram-desktop

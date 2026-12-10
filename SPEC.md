@@ -10,25 +10,22 @@
 common.sh        # shared: pkgs, paru, dotfile symlinks
 desktop.sh       # sources common.sh + desktop bits
 laptop.sh        # sources common.sh + laptop bits
-packages.txt     # repo pkgs (pacman)
-aur.txt          # AUR pkgs (paru), empty for now
+pkgs-pacman.txt  # official-repo pkgs (pacman)
+pkgs-aur.txt     # AUR pkgs (paru)
 config/          # dotfiles, symlinked into ~/.config
 hosts/desktop/   # desktop-only config (mango monitors.conf)
 hosts/laptop/    # laptop-only config (placeholder)
 ```
 
-## Packages (`packages.txt`)
-brave-bin, discord, obsidian, mpv, ark, claude-desktop, mise
-
-Not included: nodejs/npm (mise provides node 24), telegram, steam, opencode, gh/ripgrep/fd/fzf, Claude Code CLI (claude-desktop covers it).
-
-## AUR
-paru from CachyOS repo (in `packages.txt`); `aur.txt` empty.
+## Packages
+The list lives only in `pkgs-pacman.txt` and `pkgs-aur.txt`; this section keeps the reasons.
+- paru comes from the CachyOS repo, so it's in `pkgs-pacman.txt`.
+- Not included: nodejs/npm (mise provides node 24), steam, opencode, ripgrep/fd/fzf, Claude Code CLI (claude-desktop covers it).
 
 ## Dotfiles (symlinked)
 Whole dirs linked: mango, noctalia, fish, alacritty, micro, btop, gtk-3.0, qt6ct, mise. Tracked files whitelisted in `.gitignore`.
 Dropped: mpv (empty dir), gtk-4.0 + qt5ct (only noctalia-generated files).
-Not included: git config (public repo, keep email out), `*.bak*` files, `fish_variables` (all defaults), micro backups/buffers, noctalia-generated theme files (recreated from theme set in noctalia config).
+Not included: git config (public repo, keep email out), gh config (all defaults, gh regenerates it; `gh auth login` by hand), Telegram `tdata` (login session), `*.bak*` files, `fish_variables` (all defaults), micro backups/buffers, noctalia-generated theme files (recreated from theme set in noctalia config).
 
 ### Mango specifics (verified 2026-12-10)
 - `config.conf` sources `cfg/*.conf` + `noctalia.conf` + `cfg/overrides.conf`.

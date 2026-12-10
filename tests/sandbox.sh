@@ -24,7 +24,7 @@ for d in "$T"/repo/config/*/; do n=$(basename "$d"); [[ "$(readlink -f "$C/$n")"
 grep -q DP-1 "$C/mango/cfg/monitors.conf" || fail "desktop monitors not linked"
 [[ -f "$C/mango/noctalia.conf" ]] || fail "noctalia.conf not created"
 grep -q 'pacman -Syu --needed --noconfirm paru mise brave-bin' "$T/calls" || fail "pacman call: $(cat "$T/calls")"
-grep -q '^paru' "$T/calls" && fail "paru called with empty aur.txt"
+grep -q '^paru' "$T/calls" && fail "paru called with empty pkgs-aur.txt"
 grep -q '^mise install' "$T/calls" || fail "mise not run"
 
 run
