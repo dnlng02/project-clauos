@@ -1,0 +1,17 @@
+# Whitelist: apps write state/backups/generated themes into linked dirs; only listed files are tracked.
+/config/**
+!/config/**/
+!/config/mango/config.conf
+!/config/mango/cfg/*.conf
+!/config/mango/cfg/cycle-audio-output.sh
+/config/mango/cfg/monitors.conf
+!/config/noctalia/config.toml
+!/config/fish/config.fish
+!/config/fish/functions/*.fish
+!/config/alacritty/alacritty.toml
+!/config/micro/settings.json
+!/config/micro/bindings.json
+!/config/btop/btop.conf
+!/config/gtk-3.0/settings.ini
+!/config/qt6ct/qt6ct.conf
+!/config/mise/config.toml

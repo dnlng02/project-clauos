@@ -1,0 +1,33 @@
+# clauos — CachyOS fresh-install setup
+
+Run **after** the CachyOS installer (it provides base system, GPU drivers, mango, noctalia, fish).
+
+```bash
+git clone https://github.com/<you>/<repo>.git ~/Projects/project-clauos
+cd ~/Projects/project-clauos
+./desktop.sh   # or ./laptop.sh
+```
+
+Safe to re-run. Existing `~/.config/<app>` dirs are moved to `<app>.bak.<time>` before linking.
+
+## What it does
+1. `pacman -S --needed` everything in `packages.txt`; `paru` for `aur.txt`.
+2. Symlinks each `config/<app>` dir to `~/.config/<app>`.
+3. Links `hosts/<host>/monitors.conf` into mango's config.
+4. `mise install` (global runtimes from `config/mise/config.toml`).
+
+## Layout
+- `common.sh` — shared steps. `desktop.sh` / `laptop.sh` — per-machine entry points.
+- `packages.txt`, `aur.txt` — one package per line, `#` comments.
+- `config/` — dotfiles. `.gitignore` is a **whitelist**: apps write state, backups and generated files into these dirs, only listed files are tracked. New config file to track → add a `!` line.
+- `hosts/<host>/` — per-machine files (only `monitors.conf` today).
+
+## Notes / known risks
+- **Noctalia may replace links with plain files.** Noctalia rewrites its own `config.toml` and generates `mango/noctalia.conf`. Whole dirs are linked (not single files) so rewrites land in the repo, but after first run (and after noctalia updates) check:
+  ```bash
+  ls -ld ~/.config/noctalia ~/.config/mango   # both must be -> repo
+  ```
+  If one became a plain dir, move its changes into `config/` and re-run the script.
+- **Theme colour files are not stored.** Noctalia generates them (alacritty/btop/gtk/qt/micro/mango themes) from the theme set in `config/noctalia/config.toml`. On a brand-new machine, if apps look unthemed after first login, re-pick the theme once in noctalia settings.
+- **Not stored**: git config (public repo), secrets/SSH keys (set up by hand), `fish_variables` (all defaults), micro backups/buffers.
+- **Laptop** profile is a placeholder: add `monitor_rule` lines to `hosts/laptop/monitors.conf` and laptop-only steps to `laptop.sh` once hardware is known.

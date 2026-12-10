@@ -1,0 +1,9 @@
+# Repo packages (pacman). CachyOS installer already provides base, drivers, mango, noctalia, fish.
+paru
+mise
+brave-bin
+discord
+obsidian
+mpv
+ark
+claude-desktop
