@@ -16,6 +16,15 @@ Safe to re-run. Existing `~/.config/<app>` dirs are moved to `<app>.bak.<time>` 
 3. Links `hosts/<host>/monitors.conf` into mango's config.
 4. `mise install` (global runtimes from `config/mise/config.toml`).
 
+## Claude Code setup (separate)
+```bash
+./claude.sh
+```
+Run whenever you like; `desktop.sh` / `laptop.sh` never touch `~/.claude`. Links each `claude/skills/<name>`, plus `no-email`, into `~/.claude/skills/` (an existing one is moved to `~/.claude/skills-bak/`). Start a new session afterwards.
+
+- `usage`: plan usage % and reset countdown in the status line.
+- `no-email`: hides your email from Claude. Cloned from https://github.com/AlexErrant/claude-code-no-email to `~/.claude/vendor/`, pinned to the commit set in `claude.sh`.
+
 ## Installing more packages
 ```fish
 spin <package> ...   # pacman -Syu, then logs new installs to installs.log
@@ -40,5 +49,4 @@ Commit `installs.log` yourself when you like. To make a package part of fresh in
 - **`Super+X`** (cycle window width) only works in the scroller layout, which is not the default; `Super+N` switches layouts (defaults in `config/mango/cfg/layout.conf`).
 - **App workspaces**: some apps (Steam, CS2, chat) always open on a fixed workspace; see `config/mango/cfg/rules.conf`.
 - **Wallpaper** is `config/noctalia/wallpaper.png`; to change the default, replace that file (the old one stays in git history).
-- **Claude Code `no-email` mod** (hides your email from Claude) is installed by hand: copy `.claude/skills/no-email` from https://github.com/AlexErrant/claude-code-no-email to `~/.claude/skills/no-email`, then start a new session.
 - **Laptop** profile is a placeholder: add `monitor_rule` lines to `hosts/laptop/monitors.conf` and laptop-only steps to `laptop.sh` once hardware is known.

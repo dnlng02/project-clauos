@@ -10,6 +10,8 @@
 common.sh        # shared: pkgs, paru, dotfile symlinks
 desktop.sh       # sources common.sh + desktop bits
 laptop.sh        # sources common.sh + laptop bits
+claude.sh        # Claude Code setup, run on its own
+claude/skills/   # Claude Code plugins, symlinked into ~/.claude/skills
 pkgs-pacman.txt  # official-repo pkgs (pacman)
 pkgs-aur.txt     # AUR pkgs (paru)
 installs.log     # history written by spin; setup never reads it
@@ -48,6 +50,11 @@ Values live in `config/mango/cfg/{layout,rules}.conf` and `config/noctalia/confi
 ## Hosts
 - **desktop**: NVIDIA GTX 1660 Super. Drivers from installer; only `monitors.conf`.
 - **laptop**: not owned yet. Placeholder: common only; refine when hardware known.
+
+## Claude Code (chosen 2026-12-10)
+- Own script, never called by the host scripts: Linux setup and Claude setup run independently.
+- `usage` is stored here because it has no upstream. `no-email` is third-party: fetched by `claude.sh`, not copied in; pinned so new upstream code runs only after review.
+- Generated plugin types (`.claude-plugin/types/`) are not stored.
 
 ## System config
 None — keep CachyOS defaults. Secrets (SSH keys, tokens) out of repo, handled manually.
